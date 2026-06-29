@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Customer Complaint Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="https://www.rsplgroup.com/assets/images/logo.png" alt="RSPL Group Logo" class="logo" />
+      <h1>Customer Complaint Portal</h1>
+      <p id="user-info" class="user-info">Welcome to the Portal</p>
+    </header>
+
+    <main class="main-content" style="display:flex; gap:2rem; flex-wrap:wrap; width:100%">
+      <!-- Form -->
+      <section class="portal-section" style="flex:1 1 45%">
+        <h2>Submit a Complaint</h2>
+        <form id="complaint-form" autocomplete="on">
+          <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" placeholder="Enter a title for your complaint" required />
+          </div>
+
+          <div class="form-group">
+            <label for="company">Company</label>
+            <select id="company" name="company" required>
+              <option value="">Select a company</option>
+              <option>Ghadi</option>
+              <option>Namaste</option>
+              <option>Red Chief</option>
+              <option>Xpert</option>
+              <option>Furo</option>
+              <option>RSPL Group</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="segment">Segment</label>
+            <input type="text" id="segment" name="segment" placeholder="Auto-filled based on company" readonly />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="">Select a category</option>
+              <option>Product Quality</option>
+              <option>Delivery Issue</option>
+              <option>Customer Service</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" placeholder="Describe your issue in detail" required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Submit Complaint</button>
+        </form>
+      </section>
+
+      <!-- List -->
+      <section class="portal-section" style="flex:1 1 45%">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem">
+          <h2 style="margin:0">My Complaints</h2>
+          <div class="filter-section">
+            <select id="filter-category" aria-label="Filter by category">
+              <option value="All">All Categories</option>
+              <option>Product Quality</option>
+              <option>Delivery Issue</option>
+              <option>Customer Service</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div id="complaints-list" class="complaints-list">
+          <p class="empty-list-message" style="text-align:center; color:#999; padding:2rem">No complaints found. Submit a new one!</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 RSPL Group. All rights reserved.</p>
+    <p>Developed by [Abhishek Singh IT]</p>
+  </footer>
+
+  <div id="message-box" role="status" aria-live="polite"></div>
+
+  <script src="index.js"></script>
+</body>
+</html>
